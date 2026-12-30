@@ -2,7 +2,7 @@
   "format": 2,
   "id": "stadia-icons",
   "name": "Stadia button icons",
-  "version": "1.1.0-test.1",
+  "version": "1.1.0",
   "author": "Henning Berge and Lynder063",
   "description": "The game's PlayStation 2 button icons as a Stadia controller's, from the real Stadia button art: A, B, X and Y for Cross, Circle, Square and Triangle, Stadia's L1, R1, L2 and R2, and its sticks for L3 and R3. Everywhere the game prints a button: help, menus, the vendor. Sharper on a port that draws sharp cells. For Ratchet & Clank, Going Commando and Up Your Arsenal. A fork of xbox-icons.",
   "license": "GPL-3.0-or-later",

@@ -22,7 +22,7 @@
 #include "sharp.h"
 #include "stadia_icons.h"
 
-OPENRAC_MOD_DEFINE("stadia-icons", "1.1.0-test.1")
+OPENRAC_MOD_DEFINE("stadia-icons", "1.1.0")
 
 static const openrac_api* s_api;
 static openrac_mod* s_mod;
