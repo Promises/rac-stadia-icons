@@ -69,7 +69,7 @@ int main(int argc, char** argv) {
     openrac_mod* mod = (openrac_mod*)&s_info; /* any handle: the mod only passes it back */
 
     /* Another game, an unknown disc: refused, with a reason, before any callback. */
-    openrac_api api = make_api("rac3", "ntsc");
+    openrac_api api = make_api("rac4", "ntsc");
     CHECK(load(&api, mod) != 0 && strstr(s_failed, "rac1") != NULL && s_tick == NULL);
     api = make_api("rac1", "jp");
     s_failed[0] = 0;

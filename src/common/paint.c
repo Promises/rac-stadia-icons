@@ -229,7 +229,20 @@ void stadia_icons_cell_rgb(const stadia_icons_plan* plan, int cell,
 
 void stadia_icons_cell_sharp(const stadia_icons_plan* plan, int cell,
                              uint8_t sharp[STADIA_ICONS_SHARP_BYTES]) {
-    const uint8_t* bg = colour(plan->palette, plan->clear);
+    stadia_icons_art_sharp(cell, colour(plan->palette, plan->clear), sharp);
+}
+
+int stadia_icons_art_texel(int cell, int x, int y) {
+    return k_art_cells[cell][y * (int)CELL_W + x];
+}
+int stadia_icons_art_colours(void) {
+    return COLOURS;
+}
+void stadia_icons_art_colour(int c, uint8_t out[4]) {
+    wanted(c, out);
+}
+
+void stadia_icons_art_sharp(int cell, const uint8_t* bg, uint8_t sharp[STADIA_ICONS_SHARP_BYTES]) {
     const uint8_t* runs = k_art_sharp[cell];
     uint8_t* out = sharp;
     uint8_t* const end = sharp + STADIA_ICONS_SHARP_BYTES;

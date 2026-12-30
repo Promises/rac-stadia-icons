@@ -2,8 +2,9 @@
  * Copyright (c) 2026 the OpenRAC contributors
  * Copyright (c) 2026 Henning Berge
  *
- * Stadia button icons, a mod of OpenRAC's native port (README.md), for Ratchet & Clank (rac1) and
- * Going Commando (rac2), forked from xbox-icons. The game prints the controller's buttons as glyphs
+ * Stadia button icons, a mod of OpenRAC's native port (README.md), for Ratchet & Clank (rac1),
+ * Going Commando (rac2) and Up Your Arsenal (rac3), forked from xbox-icons. What follows is the first
+ * two's; the third keeps its fonts otherwise and has its own part (src/rac3/rac3.c). The game prints the controller's buttons as glyphs
  * of its three fonts; each tick (on_frame), the mod finds the fonts in game memory (stadia_icons.h;
  * where, the game's folder says: src/rac1/rac1.c, src/rac2/rac2.c) and, when they are the game's
  * own, paints Stadia buttons over the PlayStation 2 ones (paint.h). On a port that draws sharp
@@ -17,10 +18,11 @@
 #include "openrac/openrac_mod.h"
 
 #include "paint.h"
+#include "rac3/rac3.h"
 #include "sharp.h"
 #include "stadia_icons.h"
 
-OPENRAC_MOD_DEFINE("stadia-icons", "1.0.0")
+OPENRAC_MOD_DEFINE("stadia-icons", "1.1.0-test.1")
 
 static const openrac_api* s_api;
 static openrac_mod* s_mod;
@@ -118,13 +120,17 @@ OPENRAC_MOD_EXPORT int openrac_mod_load(const openrac_api* api, openrac_mod* mod
     s_game = NULL;
     s_disc = NULL;
     s_unknown = 0;
+    if (strcmp(api->game, "rac3") == 0) {
+        return stadia_icons_rac3_load(api, mod);
+    }
     for (size_t i = 0; i < sizeof games / sizeof games[0]; ++i) {
         if (strcmp(api->game, games[i]->game) == 0) {
             s_game = games[i];
         }
     }
     if (s_game == NULL) {
-        api->fail(mod, "stadia-icons is for Ratchet & Clank (rac1) and Going Commando (rac2)");
+        api->fail(mod, "stadia-icons is for Ratchet & Clank (rac1), Going Commando (rac2) and "
+                       "Up Your Arsenal (rac3)");
         return 1;
     }
     for (size_t i = 0; i < s_game->disc_count; ++i) {

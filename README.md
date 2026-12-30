@@ -1,8 +1,8 @@
 # Stadia button icons
 
-Ratchet & Clank's and Going Commando's PlayStation 2 button icons as a Stadia controller's, for
-OpenRAC's native port (Ratchet & Clank: PAL and NTSC-U; Going Commando: NTSC-U, PAL and NTSC-U
-v2.00), drawn from the real Stadia button art. Everywhere the game prints a button: help messages,
+Ratchet & Clank's, Going Commando's and Up Your Arsenal's PlayStation 2 button icons as a Stadia
+controller's, for OpenRAC's native port (Ratchet & Clank and Up Your Arsenal: PAL and NTSC-U; Going
+Commando: NTSC-U, PAL and NTSC-U v2.00), drawn from the real Stadia button art. Everywhere the game prints a button: help messages,
 menus, the save screens, the vendor.
 
 With the mod off, the game is the PlayStation 2 game.
@@ -37,7 +37,12 @@ xbox-icons: both paint the same cells.
 |---|---|---|
 | Trace | off | For bug reports: a line in the game's log each time the fonts are painted, or found not to be the game's |
 
-The game's words stay as they are: a message that says START or SELECT in letters still does.
+The game's words stay as they are: a message that says START or SELECT in letters still does, and
+so do Up Your Arsenal's L1, R1, L2 and R2 at the edges of its menus and on its quick select.
+
+In Up Your Arsenal OpenRAC shows the player's keys in the buttons' place while the keyboard and
+mouse are in use; the Stadia buttons are back with the gamepad. The pages OpenRAC adds to its
+multiplayer menus draw buttons of their own, which this mod does not reach.
 
 ## Sharp buttons
 
@@ -55,7 +60,7 @@ on a port without sharp cells it would paint the game-resolution buttons alone.
 
 ## How it works
 
-The game prints a button as a glyph of its three fonts (bytes 0x10 to 0x19 of a text): 24 x 16
+In Ratchet & Clank and Going Commando the game prints a button as a glyph of its three fonts (bytes 0x10 to 0x19 of a text): 24 x 16
 cells of the fonts' row 96, each font an effect texture of 8-bit texels with one palette of 256
 colours for the three. A level keeps its effect bank in game memory, and the game sends the fonts
 to the GS from there every frame. After each game tick the mod finds the fonts through the effect
@@ -67,7 +72,15 @@ are left alone. It patches no code and takes no hook point. Going Commando's tit
 Options and the memory card's questions) loads only the first two fonts, with a palette of its own:
 those two are painted the same way.
 
-The cells, in row 96: Cross at u 0, Square 24, Triangle 48, Circle 72, L1 96, L2 120, R1 144, R2
+**Up Your Arsenal** keeps its fonts otherwise (`src/rac3/rac3.c`): two fonts, each with a table that
+says where every glyph is, in images of 4 and of 8 bits a texel, and a palette for each button that
+nothing else is drawn with. The mod finds them through the game's own font table, as OpenRAC's key
+prompts do (that finding is theirs), checks them by a hash, and paints the ten cells and their
+palettes. The shoulder buttons have 16 colours: they keep those OpenRAC's keys are drawn in and take
+the five free ones. The single-player programs load their fonts once, before the title; multiplayer
+loads its own, which are painted too.
+
+The cells of the first two games, in row 96: Cross at u 0, Square 24, Triangle 48, Circle 72, L1 96, L2 120, R1 144, R2
 168, L3 208, R3 232 (u 192 to 207 holds letters, which stay). Each picture is fitted, its shape
 kept, where the game's own button lies in its cell: the face buttons' 16 x 16 sphere, the
 shoulders' tab, the sticks' ball.
@@ -85,7 +98,8 @@ The [tests](tests/) paint fonts made in the test (nothing outside the cells chan
 the picture's in its own greys, fewer greys when the palette is short, nothing at all when it is
 too short), check the sharp cells against ports with and without them (called only on a port that
 has them, a page a font, each cell's colours those of the painted texels), and load the library as
-the port does, in each game at each disc's addresses. With `OPENRAC_RAC1_LEVEL` or `OPENRAC_RAC2_LEVEL`
+the port does, in each game at each disc's addresses. With `OPENRAC_RAC3_MEMORY` naming a copy of Up Your
+Arsenal's 32 MB of game memory (and `OPENRAC_RAC3_VERSION` its disc) they paint its own fonts. With `OPENRAC_RAC1_LEVEL` or `OPENRAC_RAC2_LEVEL`
 naming a level that `openrac-extractor --decompile` wrote (`core_index.bin` and
 `unpacked/core_data.bin`), they paint the game's own fonts too, with and without sharp cells (the
 cells handed over while the fonts are still the game's).

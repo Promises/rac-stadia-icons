@@ -81,4 +81,12 @@ void stadia_icons_cell_rgb(const stadia_icons_plan* plan, int cell,
 void stadia_icons_cell_sharp(const stadia_icons_plan* plan, int cell,
                              uint8_t sharp[STADIA_ICONS_SHARP_BYTES]);
 
+/* The pictures themselves, for a game whose fonts are laid out otherwise (src/rac3/rac3.c): a
+ * cell's texel (0 clear, else a grey), how many colours there are with clear, a colour as RGB and
+ * the GS's alpha, and a cell's sharp drawing on the RGB colour `clear`. */
+int stadia_icons_art_texel(int cell, int x, int y);
+int stadia_icons_art_colours(void);
+void stadia_icons_art_colour(int colour, uint8_t out[4]);
+void stadia_icons_art_sharp(int cell, const uint8_t* clear, uint8_t sharp[STADIA_ICONS_SHARP_BYTES]);
+
 #endif /* STADIA_ICONS_PAINT_H */

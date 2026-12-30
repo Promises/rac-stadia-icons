@@ -239,7 +239,7 @@ static openrac_mod_load_fn open_mod(const char* path) {
     s_info.size = sizeof s_info;
     query(&s_info);
     CHECK(s_info.api_major == OPENRAC_MOD_API_MAJOR && s_info.api_minor == 36);
-    CHECK(strcmp(s_info.id, "stadia-icons") == 0 && strcmp(s_info.version, "1.0.0") == 0);
+    CHECK(strcmp(s_info.id, "stadia-icons") == 0 && strcmp(s_info.version, "1.1.0-test.1") == 0);
     s_memory = calloc(1, MEMORY_SIZE);
     CHECK(s_memory != NULL);
     return load;

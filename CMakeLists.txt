@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Stadia button icons (README.md): an OpenRAC native mod for Ratchet & Clank and Going Commando,
-# forked from xbox-icons. The mod's library (C, on the SDK's openrac/openrac_mod.h), one for both
-# games (src/mod.c picks the game; src/rac1 and src/rac2 hold each game's addresses, src/common the
+# Stadia button icons (README.md): an OpenRAC native mod for Ratchet & Clank, Going Commando and
+# Up Your Arsenal, forked from xbox-icons. The mod's library (C, on the SDK's openrac/openrac_mod.h),
+# one for the three (src/mod.c picks the game; src/rac1 and src/rac2 hold each game's addresses,
+# src/rac3 all of the third's, whose fonts are kept otherwise, src/common the
 # painting and the sharp cells), and its tests: painting on fonts made in the test, the sharp cells
 # against host tables with and without them, and the library as the port loads it, in each game.
 # tools/preview.c paints fonts into a PNG, to see the buttons without the game.
@@ -34,17 +35,17 @@ endif()
 find_package(OpenRACMod 1.36 REQUIRED)
 
 set(STADIA_ICONS_COMMON src/common/paint.c)
-set(STADIA_ICONS_GAMES src/rac1/rac1.c src/rac2/rac2.c)
+set(STADIA_ICONS_GAMES src/rac1/rac1.c src/rac2/rac2.c src/rac3/rac3.c)
 openrac_add_mod(stadia_icons MANIFEST openrac-mod.json
                 SOURCES src/mod.c src/common/sharp.c ${STADIA_ICONS_COMMON} ${STADIA_ICONS_GAMES})
-target_include_directories(stadia_icons PRIVATE src/common)
+target_include_directories(stadia_icons PRIVATE src src/common)
 if(NOT MSVC)
   target_compile_options(stadia_icons PRIVATE -Wall -Wextra)
 endif()
 
 function(stadia_icons_tool target)
   set_target_properties(${target} PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
-  target_include_directories(${target} PRIVATE src/common tests/common)
+  target_include_directories(${target} PRIVATE src src/common tests/common)
   if(NOT MSVC)
     target_compile_options(${target} PRIVATE -Wall -Wextra)
   endif()
@@ -62,10 +63,11 @@ target_link_libraries(stadia_icons_sharp_test PRIVATE OpenRAC::mod)
 add_test(NAME stadia_icons_sharp COMMAND stadia_icons_sharp_test)
 
 # The library as the port loads it, against a host table and game memory of the test's own, in each
-# game; OPENRAC_RAC1_LEVEL / OPENRAC_RAC2_LEVEL=<decompiled level> try the game's own fonts too.
-foreach(game rac1 rac2)
+# game; OPENRAC_RAC1_LEVEL / OPENRAC_RAC2_LEVEL=<decompiled level> try the game's own fonts too,
+# OPENRAC_RAC3_MEMORY=<the 32 MB of game memory> Up Your Arsenal's.
+foreach(game rac1 rac2 rac3)
   add_executable(stadia_icons_${game}_load_test tests/${game}/load_test.c ${STADIA_ICONS_COMMON}
-                                                ${STADIA_ICONS_GAMES})
+                                                src/common/sharp.c ${STADIA_ICONS_GAMES})
   stadia_icons_tool(stadia_icons_${game}_load_test)
   target_link_libraries(stadia_icons_${game}_load_test PRIVATE OpenRAC::mod ${CMAKE_DL_LIBS})
   add_dependencies(stadia_icons_${game}_load_test stadia_icons)

@@ -1,7 +1,7 @@
 # Stadia button icons
 
-The game's PlayStation 2 button icons as a Stadia controller's, for Ratchet & Clank and Going
-Commando.
+The game's PlayStation 2 button icons as a Stadia controller's, for Ratchet & Clank, Going
+Commando and Up Your Arsenal.
 
 ![Stadia button icons banner: the ten Stadia buttons and the game's buttons they replace](docs/banner.png)
 
@@ -42,6 +42,7 @@ which button does what stays the game's.
 - **OpenRAC with mod interface 1.36.** The launcher offers the mod only to an OpenRAC that has it.
 - **Ratchet & Clank:** PAL and NTSC-U.
 - **Going Commando:** NTSC-U, PAL and NTSC-U v2.00.
+- **Up Your Arsenal:** PAL and NTSC-U.
 - **Works with [button-swap](https://github.com/OpenRAC/openrac-mods/tree/master/button-swap):** the
   prompts show the buttons the game asks for.
 
