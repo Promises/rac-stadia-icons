@@ -40,17 +40,17 @@ static void make_font(uint32_t table, uint32_t f) {
     s_memory[h + 1] = 2;
     uint32_t at = 0x110u;
     for (uint32_t p = 0; p < 12; ++p) {
-        const int small = p == 0 || (p >= 5 && p <= 8) || p == 11;
-        s_memory[h + 0x10u + 2u * p] = small ? 0 : 1;
+        const int is_small = p == 0 || (p >= 5 && p <= 8) || p == 11;
+        s_memory[h + 0x10u + 2u * p] = is_small ? 0 : 1;
         s_memory[h + 0x11u + 2u * p] = (uint8_t)p;
-        s_memory[h + 0x30u + p] = small ? 0x14 : 0x13;
+        s_memory[h + 0x30u + p] = is_small ? 0x14 : 0x13;
         put32(h + 0x90u + 4u * p, at);
-        for (uint32_t i = 0; i < (small ? 16u : 256u); ++i) {
-            const uint8_t v = (uint8_t)(small ? i * 12u : i);
+        for (uint32_t i = 0; i < (is_small ? 16u : 256u); ++i) {
+            const uint8_t v = (uint8_t)(is_small ? i * 12u : i);
             const uint8_t colour[4] = {v, v, v, (uint8_t)(i == 0 ? 0 : 0x80)};
             memcpy(s_memory + h + at + 4u * i, colour, 4);
         }
-        at += small ? 64u : 1024u;
+        at += is_small ? 64u : 1024u;
     }
     s_memory[h + 0x40u] = 0x14;
     s_memory[h + 0x41u] = 0x13;
